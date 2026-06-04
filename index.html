@@ -1,0 +1,364 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS para estilos responsivos y componentes -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Estilos personalizados del proyecto -->
+    <link rel="stylesheet" href="style.css">
+    <title>Dashboard - Seguimiento de Proyectos</title>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+    <!-- ========================================
+    BARRA DE NAVEGACIÓN
+    ========================================
+    Navbar responsivo con enlaces a las principales secciones de la aplicación
+    -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-0">
+        <div class="container-lg">
+            <!-- Logo y nombre de la aplicación -->
+            <a class="navbar-brand" href="index.html" aria-label="Inicio ProyectoHub">
+                <i class="fas fa-rocket"></i> ProyectoHub
+            </a>
+            <!-- Botón para menú móvil -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a class="nav-link" href="registrar_proyecto.html"><i class="fas fa-plus-circle"></i> Nuevo Proyecto</a>
+                    <a class="nav-link" href="reportes.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+                    <a class="nav-link" href="gestionar_entidades.html"><i class="fas fa-building"></i> Entidades</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+   
+    <div class="dashboard-header container-lg">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="fas fa-tasks"></i> Panel de Control</h1>
+                <p>Bienvenido a tu plataforma de seguimiento de proyectos de servicio</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <!-- Botón para acceder al formulario de nuevo proyecto -->
+                <a href="registrar_proyecto.html" class="btn btn-accent">
+                    <i class="fas fa-plus"></i> Nuevo Proyecto
+                </a>
+            </div>
+        </div>
+    </div>
+
+    
+
+    
+    <main id="mainContent" class="container-fluid py-4 main-container">
+       
+        <div class="row mb-5">
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card stat-primary">
+                    <i class="fas fa-project-diagram"></i>
+                    <div class="stat-number" id="totalProyectos">0</div>
+                    <div class="stat-label">Total de Proyectos</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card stat-success">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number" id="completados">0</div>
+                    <div class="stat-label">Completados</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card stat-warning">
+                    <i class="fas fa-spinner"></i>
+                    <div class="stat-number" id="enProgreso">0</div>
+                    <div class="stat-label">En Progreso</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="stat-card stat-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="stat-number" id="pendientes">0</div>
+                    <div class="stat-label">Pendientes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+        CONTROLES DE FILTRO Y BÚSQUEDA
+        ========================================
+        Campos de entrada para filtrar proyectos por nombre y generación
+        La búsqueda es en tiempo real mediante JavaScript
+        -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-search"></i> Buscar Proyecto
+                    </label>
+                    <!-- Campo de búsqueda por nombre de proyecto -->
+                    <input type="text" id="busqueda" class="form-control" placeholder="Escribe el nombre del proyecto...">
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-filter"></i> Filtrar por Generación
+                    </label>
+                    <!-- Campo para filtrar por año de generación -->
+                    <input type="text" id="filtroGeneracion" class="form-control" placeholder="Ej: 2024">
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+        SECCIÓN DE PROYECTOS
+        ========================================
+        Área que muestra la lista de proyectos en formato de grid y tabla
+        Incluye estado vacío cuando no hay proyectos
+        -->
+        <div class="mb-4">
+            <div class="d-flex align-items-center mb-4">
+                <h2><i class="fas fa-list-check"></i> Proyectos Activos</h2>
+                <!-- Badge que muestra el conteo total de proyectos -->
+                <span class="badge badge-primary ms-3" id="conteoProyectos">0</span>
+            </div>
+
+            <!-- ========================================
+            GRID DE PROYECTOS
+            ========================================
+            Vista en tarjetas responsivas de los proyectos
+            Cada tarjeta muestra información básica y acciones disponibles
+            -->
+            <div id="contenedorProyectos" class="row">
+                <div class="col-12">
+                    <!-- Estado vacío cuando no hay proyectos registrados -->
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No hay proyectos registrados</h3>
+                        <p>Comienza a crear proyectos de servicio para hacer seguimiento</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================
+        VISTA DE TABLA ALTERNATIVA
+        ========================================
+        Vista tabular para pantallas grandes, muestra proyectos en formato de tabla
+        Solo visible en dispositivos de escritorio (d-none d-lg-block)
+        -->
+        <div class="d-none d-lg-block">
+            <h3 class="mb-3"><i class="fas fa-table"></i> Vista de Tabla</h3>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-bookmark"></i> Título</th>
+                            <th><i class="fas fa-bullseye"></i> Objetivo</th>
+                            <th><i class="fas fa-graduation-cap"></i> Generación</th>
+                            <th><i class="fas fa-info-circle"></i> Estado</th>
+                            <th><i class="fas fa-cogs"></i> Acciones</th>
+                        </tr>
+                    </thead>
+                    <!-- Cuerpo de la tabla que se llena dinámicamente -->
+                    <tbody id="tablaProyectos"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+    PIE DE PÁGINA
+    ========================================
+    Footer con información de copyright
+    -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 ProyectoHub - Plataforma de Seguimiento de Proyectos de Servicio</p>
+        </div>
+    </footer>
+
+    <!-- ========================================
+    SCRIPTS DE JAVASCRIPT
+    ========================================
+    Scripts para funcionalidad interactiva: Bootstrap, almacenamiento local y código personalizado
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="api.js"></script>
+    <script>
+        let proyectosCache = [];
+        const session = requireAuth();
+        hideEntidadesLinkIfNotAdmin();
+
+        async function cargarDashboard() {
+            try {
+                const res = await obtenerProyectos();
+                proyectosCache = Array.isArray(res) ? res : [];
+
+                if (proyectosCache.length === 0) {
+                    document.getElementById('contenedorProyectos').innerHTML = `
+                        <div class="col-12">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <h3>No hay proyectos registrados</h3>
+                                <p>Comienza a crear proyectos de servicio para hacer seguimiento</p>
+                                <a href="registrar_proyecto.html" class="btn btn-primary mt-3">
+                                    <i class="fas fa-plus"></i> Crear Primer Proyecto
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('totalProyectos').textContent = 0;
+                    document.getElementById('completados').textContent = 0;
+                    document.getElementById('enProgreso').textContent = 0;
+                    document.getElementById('pendientes').textContent = 0;
+                    document.getElementById('conteoProyectos').textContent = 0;
+                    document.getElementById('tablaProyectos').innerHTML = '';
+                    return;
+                }
+
+                document.getElementById('totalProyectos').textContent = proyectosCache.length;
+                document.getElementById('completados').textContent = proyectosCache.filter(p => p.estado === 'Completado').length;
+                document.getElementById('enProgreso').textContent = proyectosCache.filter(p => p.estado === 'En Progreso').length;
+                document.getElementById('pendientes').textContent = proyectosCache.filter(p => p.estado === 'Pendiente').length;
+
+                renderizarProyectos(proyectosCache);
+                renderizarTabla(proyectosCache);
+            } catch (error) {
+                mostrarAlerta('No se pudieron cargar los proyectos: ' + error.message, 'danger');
+            }
+        }
+
+        function renderizarProyectos(proyectos) {
+            const contenedor = document.getElementById('contenedorProyectos');
+            if (!proyectos || proyectos.length === 0) {
+                contenedor.innerHTML = '';
+                return;
+            }
+
+            contenedor.innerHTML = proyectos.map(p => `
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="proyecto-card" onclick="irAGestion(${p.id})">
+                        <h3><i class="fas fa-briefcase"></i> ${p.titulo}</h3>
+                        <p class="text-muted mb-2">${p.objetivo ? p.objetivo.substring(0, 80) + '...' : 'Sin objetivo'}</p>
+                        <div class="proyecto-meta">
+                            <span><i class="fas fa-graduation-cap"></i> ${p.generacion || 'N/A'}</span>
+                            <span><i class="fas fa-circle-check"></i> <strong>${p.estado || 'Pendiente'}</strong></span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('conteoProyectos').textContent = proyectos.length;
+        }
+
+        function renderizarTabla(proyectos) {
+            const tabla = document.getElementById('tablaProyectos');
+            if (!proyectos || proyectos.length === 0) {
+                tabla.innerHTML = '';
+                return;
+            }
+
+            tabla.innerHTML = proyectos.map(p => `
+                <tr>
+                    <td>
+                        <a href="gestion_actividades.html?id=${p.id}" class="text-decoration-none fw-bold text-primary">
+                            <i class="fas fa-link"></i> ${p.titulo}
+                        </a>
+                    </td>
+                    <td>${p.objetivo ? p.objetivo.substring(0, 50) + '...' : 'Sin objetivo'}</td>
+                    <td>${p.generacion || 'N/A'}</td>
+                    <td>
+                        <span class="badge ${getEstadoBadgeClass(p.estado)}">
+                            ${p.estado || 'Pendiente'}
+                        </span>
+                    </td>
+                    <td>
+                        <a href="gestion_actividades.html?id=${p.id}" class="btn btn-sm btn-primary" title="Ver actividades">
+                            <i class="fas fa-tasks"></i>
+                        </a>
+                        <a href="reportes.html" class="btn btn-sm btn-info" title="Ver reporte">
+                            <i class="fas fa-chart-line"></i>
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getEstadoBadgeClass(estado) {
+            switch (estado) {
+                case 'Completado': return 'badge-success';
+                case 'En Progreso': return 'badge-warning';
+                case 'Pendiente': return 'badge-danger';
+                default: return 'badge-info';
+            }
+        }
+
+        function irAGestion(id) {
+            window.location.href = `gestion_actividades.html?id=${id}`;
+        }
+
+        function mostrarAlerta(mensaje, tipo = 'info') {
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show position-fixed`;
+            alerta.style.top = '20px';
+            alerta.style.right = '20px';
+            alerta.style.zIndex = '9999';
+            alerta.innerHTML = `
+                ${mensaje}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alerta);
+            setTimeout(() => alerta.remove(), 5000);
+        }
+
+        function aplicarFiltro() {
+            const proyectos = proyectosCache;
+            const texto = document.getElementById('busqueda').value.toLowerCase();
+            const generacion = document.getElementById('filtroGeneracion').value.trim();
+            let filtrados = proyectos;
+
+            if (texto) {
+                filtrados = filtrados.filter(p => p.titulo.toLowerCase().includes(texto));
+            }
+            if (generacion) {
+                filtrados = filtrados.filter(p => p.generacion === generacion);
+            }
+
+            if (filtrados.length === 0) {
+                document.getElementById('contenedorProyectos').innerHTML = `
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>No se encontraron proyectos</h3>
+                            <p>Revisa los filtros o crea un nuevo proyecto</p>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('conteoProyectos').textContent = 0;
+                document.getElementById('tablaProyectos').innerHTML = '';
+                return;
+            }
+
+            renderizarProyectos(filtrados);
+            renderizarTabla(filtrados);
+        }
+
+        document.getElementById('busqueda').addEventListener('input', aplicarFiltro);
+        document.getElementById('filtroGeneracion').addEventListener('input', aplicarFiltro);
+
+        cargarDashboard();
+        setInterval(cargarDashboard, 30000);
+    </script>
+</body>
+</html>

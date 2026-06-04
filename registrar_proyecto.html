@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Registrar Nuevo Proyecto</title>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-0">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html" aria-label="Inicio ProyectoHub">
+                <i class="fas fa-rocket"></i> ProyectoHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a class="nav-link" href="registrar_proyecto.html"><i class="fas fa-plus-circle"></i> Nuevo Proyecto</a>
+                    <a class="nav-link" href="reportes.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+                    <a class="nav-link" href="gestionar_entidades.html"><i class="fas fa-building"></i> Entidades</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="dashboard-header container-lg">
+        <div class="row">
+            <div class="col-md-8">
+                <h1><i class="fas fa-plus-circle"></i> Registrar Nuevo Proyecto</h1>
+                <p>Completa el formulario para crear un proyecto de servicio</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main id="mainContent" class="container-fluid py-4 main-container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card card-accent">
+                    <div class="card-header">
+                        <i class="fas fa-form"></i> Información del Proyecto
+                    </div>
+                    <div class="card-body">
+                        <form id="proyectoForm" novalidate>
+                            <!-- SECCIÓN 1: INFORMACIÓN BÁSICA -->
+                            <h5 class="mb-3 text-primary">
+                                <i class="fas fa-info-circle"></i> Información Básica
+                            </h5>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label" for="titulo">
+                                    <i class="fas fa-bookmark"></i> Título del Proyecto
+                                </label>
+                                <input type="text" id="titulo" class="form-control" placeholder="Ej: Mejora de infraestructura..." required>
+                                <small class="text-muted">Máximo 100 caracteres</small>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label" for="objetivo">
+                                    <i class="fas fa-bullseye"></i> Objetivo del Proyecto
+                                </label>
+                                <textarea id="objetivo" class="form-control" rows="4" placeholder="Describe los objetivos del proyecto..." required></textarea>
+                                <small class="text-muted">Describe claramente qué se quiere lograr</small>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="form-label" for="generacion">
+                                            <i class="fas fa-graduation-cap"></i> Generación
+                                        </label>
+                                        <input type="text" id="generacion" class="form-control" placeholder="Ej: 2024" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="form-label" for="estado">
+                                            <i class="fas fa-circle"></i> Estado Inicial
+                                        </label>
+                                        <select id="estado" class="form-select">
+                                            <option value="Pendiente">Pendiente</option>
+                                            <option value="En Progreso">En Progreso</option>
+                                            <option value="Completado">Completado</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 2: INFORMACIÓN DE PARTICIPANTES -->
+                            <hr class="my-4">
+                            <h5 class="mb-3 text-primary">
+                                <i class="fas fa-users"></i> Participantes
+                            </h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="form-label" for="estudiante_id">
+                                            <i class="fas fa-user-graduate"></i> Estudiante Responsable
+                                        </label>
+                                        <select id="estudiante_id" class="form-select" required>
+                                            <option value="">Selecciona un estudiante</option>
+                                        </select>
+                                        <small class="text-muted">Selecciona el estudiante responsable del proyecto</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label class="form-label" for="asesor_id">
+                                            <i class="fas fa-user-tie"></i> Asesor Académico
+                                        </label>
+                                        <select id="asesor_id" class="form-select" required>
+                                            <option value="">Selecciona un asesor</option>
+                                        </select>
+                                        <small class="text-muted">Selecciona el asesor que supervisa el proyecto</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SECCIÓN 3: INFORMACIÓN DE LA ORGANIZACIÓN -->
+                            <hr class="my-4">
+                            <h5 class="mb-3 text-primary">
+                                <i class="fas fa-building"></i> Organización Beneficiaria
+                            </h5>
+
+                            <div class="form-group mb-4">
+                                <label class="form-label" for="organizacion_id">
+                                    <i class="fas fa-id-card"></i> Organización
+                                </label>
+                                <select id="organizacion_id" class="form-select" required>
+                                    <option value="">Selecciona una organización</option>
+                                </select>
+                                <small class="text-muted">Selecciona la organización o comunidad beneficiaria</small>
+                            </div>
+
+                            <!-- ACCIONES -->
+                            <div class="d-grid gap-2 d-sm-flex justify-content-sm-between mt-4">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-save"></i> Guardar Proyecto
+                                </button>
+                                <a href="index.html" class="btn btn-secondary btn-lg">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TARJETA DE CONSEJOS -->
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <i class="fas fa-lightbulb"></i> Consejos para un Proyecto Exitoso
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Define objetivos claros y medibles</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Identifica claramente a la comunidad beneficiaria</li>
+                            <li class="mb-2"><i class="fas fa-check text-success"></i> Asigna un asesor académico que pueda dar seguimiento</li>
+                            <li><i class="fas fa-check text-success"></i> Planifica un cronograma realista de actividades</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 ProyectoHub - Plataforma de Seguimiento de Proyectos de Servicio</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="api.js"></script>
+    <script>
+        const session = requireAuth();
+        hideEntidadesLinkIfNotAdmin();
+
+        async function llenarOpcionesProyecto() {
+            const estudiantes = await obtenerEstudiantes();
+            const asesores = await obtenerAsesores();
+            const organizaciones = await obtenerOrganizaciones();
+
+            const estudianteSelect = document.getElementById('estudiante_id');
+            const asesorSelect = document.getElementById('asesor_id');
+            const organizacionSelect = document.getElementById('organizacion_id');
+
+            function llenar(select, items, placeholder) {
+                select.innerHTML = `<option value="">${placeholder}</option>` + items.map(item => `
+                    <option value="${item.id}">${item.nombre}</option>
+                `).join('');
+            }
+
+            llenar(estudianteSelect, estudiantes, 'Selecciona un estudiante');
+            llenar(asesorSelect, asesores, 'Selecciona un asesor');
+            llenar(organizacionSelect, organizaciones, 'Selecciona una organización');
+        }
+
+        document.getElementById('proyectoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const titulo = document.getElementById('titulo').value.trim();
+            const objetivo = document.getElementById('objetivo').value.trim();
+            const generacion = document.getElementById('generacion').value.trim();
+            const estado = document.getElementById('estado').value;
+            const estudiante_id = document.getElementById('estudiante_id').value;
+            const asesor_id = document.getElementById('asesor_id').value;
+            const organizacion_id = document.getElementById('organizacion_id').value;
+
+            if (!titulo || !objetivo || !generacion || !estudiante_id || !asesor_id || !organizacion_id) {
+                mostrarAlerta('Por favor completa todos los campos', 'danger');
+                return;
+            }
+
+            try {
+                const res = await crearProyecto({
+                    titulo,
+                    objetivo,
+                    generacion,
+                    estado,
+                    estudiante_id: parseInt(estudiante_id, 10),
+                    asesor_id: parseInt(asesor_id, 10),
+                    organizacion_id: parseInt(organizacion_id, 10)
+                });
+
+                if (res.ok) {
+                    mostrarAlerta('¡Proyecto registrado exitosamente!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1200);
+                } else {
+                    mostrarAlerta(res.error, 'danger');
+                }
+            } catch (error) {
+                mostrarAlerta(error.message, 'danger');
+            }
+        });
+
+        function mostrarAlerta(mensaje, tipo = 'info') {
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show position-fixed`;
+            alerta.style.top = '20px';
+            alerta.style.right = '20px';
+            alerta.style.zIndex = '9999';
+            alerta.style.minWidth = '300px';
+            alerta.innerHTML = `
+                <i class="fas fa-${tipo === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${mensaje}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alerta);
+            setTimeout(() => alerta.remove(), 5000);
+        }
+
+        llenarOpcionesProyecto().catch(() => mostrarAlerta('No se pudieron cargar las opciones del proyecto', 'danger'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Gestión de Actividades</title>
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido</a>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark mb-0">
+        <div class="container-lg">
+            <a class="navbar-brand" href="index.html" aria-label="Inicio ProyectoHub">
+                <i class="fas fa-arrow-left"></i> ProyectoHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    <a class="nav-link" href="registrar_proyecto.html"><i class="fas fa-plus-circle"></i> Nuevo Proyecto</a>
+                    <a class="nav-link" href="gestionar_entidades.html"><i class="fas fa-building"></i> Entidades</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="dashboard-header container-lg">
+        <div class="row">
+            <div class="col-md-8">
+                <h1><i class="fas fa-tasks"></i> Actividades del Proyecto</h1>
+                <p>Gestiona y controla todas las actividades del proyecto</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#modalNuevaActividad">
+                    <i class="fas fa-plus"></i> Nueva Actividad
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main id="mainContent" class="container-fluid py-4 main-container">
+        <!-- INFORMACIÓN DEL PROYECTO -->
+        <div class="card card-info mb-5">
+            <div class="card-header">
+                <i class="fas fa-briefcase"></i> Información del Proyecto
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h5 id="proyectoTitulo" class="mb-3"><i class="fas fa-bookmark"></i> Título del Proyecto</h5>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Descripción:</strong></label>
+                            <p id="proyectoDescripcion" class="text-muted">Cargando información del proyecto...</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="info-box">
+                            <label class="form-label"><strong>Generación</strong></label>
+                            <p id="proyectoGeneracion" class="text-primary">-</p>
+                        </div>
+                        <div class="info-box">
+                            <label class="form-label"><strong>Estado</strong></label>
+                            <p><span id="proyectoEstado" class="badge badge-info">-</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ESTADÍSTICAS -->
+        <div class="row mb-5">
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card stat-primary">
+                    <i class="fas fa-tasks"></i>
+                    <div class="stat-number" id="totalActividades">0</div>
+                    <div class="stat-label">Total Actividades</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card stat-success">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stat-number" id="completadas">0</div>
+                    <div class="stat-label">Completadas</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 mb-3">
+                <div class="stat-card stat-warning">
+                    <i class="fas fa-hourglass-half"></i>
+                    <div class="stat-number" id="pendientes">0</div>
+                    <div class="stat-label">Pendientes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FILTRO -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-filter"></i> Filtrar por Estado
+                    </label>
+                    <select id="filtroEstado" class="form-select">
+                        <option value="">Todos los estados</option>
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En Progreso">En Progreso</option>
+                        <option value="Completado">Completado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- LISTA DE ACTIVIDADES -->
+        <div id="contenedorActividades">
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No hay actividades registradas</h3>
+                <p>Crea tu primera actividad para comenzar el seguimiento</p>
+                <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#modalNuevaActividad">
+                    <i class="fas fa-plus"></i> Crear Primera Actividad
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL: NUEVA ACTIVIDAD -->
+    <div class="modal fade" id="modalNuevaActividad" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle"></i> Nueva Actividad
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formNuevaActividad">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea id="descActividad" class="form-control" rows="3" placeholder="Describe la actividad..." required></textarea>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Fecha Límite</label>
+                            <input type="date" id="fechaActividad" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Estado Inicial</label>
+                            <select id="estadoActividad" class="form-select">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Completado">Completado</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="guardarNuevaActividad()">Guardar Actividad</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR ACTIVIDAD -->
+    <div class="modal fade" id="modalEditarActividad" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-edit"></i> Editar Actividad
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formEditarActividad">
+                        <input type="hidden" id="editId">
+                        <div class="form-group mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea id="editDesc" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="form-label">Fecha Límite</label>
+                            <input type="date" id="editFecha" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Estado</label>
+                            <select id="editEstado" class="form-select">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Completado">Completado</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="guardarEdicion()">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 ProyectoHub - Plataforma de Seguimiento de Proyectos de Servicio</p>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="api.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const proyectoId = urlParams.get('id');
+        let actividades = [];
+        const session = requireAuth();
+        hideEntidadesLinkIfNotAdmin();
+
+        if (!proyectoId) {
+            window.location.href = 'index.html';
+        }
+
+        async function cargarProyecto() {
+            try {
+                const proyecto = await obtenerProyecto(proyectoId);
+                if (proyecto) {
+                    document.getElementById('proyectoTitulo').textContent = proyecto.titulo || 'Sin título';
+                    document.getElementById('proyectoDescripcion').textContent = proyecto.objetivo || 'Sin descripción';
+                    document.getElementById('proyectoGeneracion').textContent = proyecto.generacion || 'N/A';
+                    document.getElementById('proyectoEstado').textContent = proyecto.estado || 'Pendiente';
+                    document.getElementById('proyectoEstado').className = `badge ${getEstadoBadgeClass(proyecto.estado)}`;
+                }
+            } catch (error) {
+                console.error('Error cargando proyecto:', error);
+                document.getElementById('proyectoDescripcion').textContent = 'Error cargando información del proyecto';
+            }
+        }
+
+        async function cargarActividades() {
+            try {
+                actividades = await obtenerActividades(proyectoId) || [];
+                document.getElementById('totalActividades').textContent = actividades.length;
+                document.getElementById('completadas').textContent = actividades.filter(a => a.estado === 'Completado').length;
+                document.getElementById('pendientes').textContent = actividades.filter(a => a.estado !== 'Completado').length;
+                renderizarActividades(actividades);
+            } catch (error) {
+                mostrarAlerta('Error cargando actividades: ' + error.message, 'danger');
+            }
+        }
+
+        function renderizarActividades(lista) {
+            const contenedor = document.getElementById('contenedorActividades');
+            if (!lista || lista.length === 0) {
+                contenedor.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No hay actividades registradas</h3>
+                        <p>Crea tu primera actividad para comenzar el seguimiento</p>
+                        <button class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#modalNuevaActividad">
+                            <i class="fas fa-plus"></i> Crear Primera Actividad
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            contenedor.innerHTML = lista.map(a => `
+                <div class="actividad-item ${a.estado ? a.estado.toLowerCase().replace(' ', '') : 'pendiente'}">
+                    <div class="actividad-header">
+                        <div>
+                            <div class="actividad-titulo">
+                                <i class="fas fa-${getIconoEstado(a.estado)}"></i> ${a.descripcion}
+                            </div>
+                            <div class="actividad-fecha">
+                                <i class="fas fa-calendar"></i> ${formatearFecha(a.fecha_limite)}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="badge ${getEstadoBadgeClass(a.estado)}">
+                                ${a.estado || 'Pendiente'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="actividad-acciones">
+                        <button class="btn btn-sm btn-info" onclick="abrirEdicion(${a.id},'${a.descripcion.replace(/'/g, "\\'")}','${a.fecha_limite}','${a.estado}')">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-sm btn-warning" onclick="registrarAvance(${a.id})">
+                            <i class="fas fa-plus"></i> Registrar Avance
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="eliminarActividadUI(${a.id})">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getIconoEstado(estado) {
+            switch(estado) {
+                case 'Completado': return 'check-circle';
+                case 'En Progreso': return 'spinner';
+                default: return 'circle';
+            }
+        }
+
+        function getEstadoBadgeClass(estado) {
+            switch(estado) {
+                case 'Completado': return 'badge-success';
+                case 'En Progreso': return 'badge-warning';
+                default: return 'badge-danger';
+            }
+        }
+
+        function formatearFecha(fecha) {
+            const date = new Date(fecha);
+            return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function guardarNuevaActividad() {
+            const descripcion = document.getElementById('descActividad').value.trim();
+            const fecha_limite = document.getElementById('fechaActividad').value;
+            const estado = document.getElementById('estadoActividad').value;
+
+            if (!descripcion || !fecha_limite) {
+                mostrarAlerta('Por favor completa todos los campos', 'danger');
+                return;
+            }
+
+            crearActividad({
+                proyecto_id: parseInt(proyectoId, 10),
+                descripcion,
+                fecha_limite,
+                estado
+            }).then(res => {
+                if (res.ok) {
+                    mostrarAlerta('Actividad creada exitosamente', 'success');
+                    document.getElementById('formNuevaActividad').reset();
+                    bootstrap.Modal.getInstance(document.getElementById('modalNuevaActividad')).hide();
+                    cargarActividades();
+                } else {
+                    mostrarAlerta('Error: ' + res.error, 'danger');
+                }
+            });
+        }
+
+        function abrirEdicion(id, desc, fecha, estado) {
+            document.getElementById('editId').value = id;
+            document.getElementById('editDesc').value = desc;
+            document.getElementById('editFecha').value = fecha;
+            document.getElementById('editEstado').value = estado || 'Pendiente';
+            new bootstrap.Modal(document.getElementById('modalEditarActividad')).show();
+        }
+
+        function guardarEdicion() {
+            const id = parseInt(document.getElementById('editId').value, 10);
+            const descripcion = document.getElementById('editDesc').value.trim();
+            const fecha_limite = document.getElementById('editFecha').value;
+            const estado = document.getElementById('editEstado').value;
+
+            if (!descripcion || !fecha_limite) {
+                mostrarAlerta('Por favor completa todos los campos', 'danger');
+                return;
+            }
+
+            actualizarActividad(id, {
+                proyecto_id: parseInt(proyectoId, 10),
+                descripcion,
+                fecha_limite,
+                estado
+            }).then(res => {
+                if (res.ok) {
+                    mostrarAlerta('Actividad actualizada', 'success');
+                    bootstrap.Modal.getInstance(document.getElementById('modalEditarActividad')).hide();
+                    cargarActividades();
+                } else {
+                    mostrarAlerta('Error: ' + res.error, 'danger');
+                }
+            });
+        }
+
+        function eliminarActividadUI(id) {
+            if (!confirm('¿Estás seguro de que deseas eliminar esta actividad?')) return;
+            eliminarActividad(id).then(res => {
+                if (res.ok) {
+                    mostrarAlerta('Actividad eliminada', 'success');
+                    cargarActividades();
+                } else {
+                    mostrarAlerta('Error: ' + res.error, 'danger');
+                }
+            });
+        }
+
+        function registrarAvance(actividadId) {
+            window.location.href = `registro_avance.html?actividad_id=${actividadId}&proyecto_id=${proyectoId}`;
+        }
+
+        document.getElementById('filtroEstado').addEventListener('change', (e) => {
+            const filtro = e.target.value;
+            if (filtro) {
+                const filtradas = actividades.filter(a => a.estado === filtro);
+                renderizarActividades(filtradas);
+            } else {
+                renderizarActividades(actividades);
+            }
+        });
+
+        function mostrarAlerta(mensaje, tipo = 'info') {
+            const alerta = document.createElement('div');
+            alerta.className = `alert alert-${tipo} alert-dismissible fade show position-fixed`;
+            alerta.style.top = '20px';
+            alerta.style.right = '20px';
+            alerta.style.zIndex = '9999';
+            alerta.innerHTML = `
+                ${mensaje}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alerta);
+            setTimeout(() => alerta.remove(), 5000);
+        }
+
+        // Cargar proyecto y actividades al iniciar
+        cargarProyecto();
+        cargarActividades();
+    </script>
+</body>
+</html>
